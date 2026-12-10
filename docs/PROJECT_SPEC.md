@@ -98,9 +98,16 @@ Lokales Webinterface über Ethernet. Vorgeschlagene Inhalte: Betriebszustand, Ve
 - Finder Serie 80: https://cdn.findernet.com/app/uploads/S80DE.pdf
 - Systemgrafik: system-overview.svg (aus dem Chat exportiert; schematisch, keine verbindliche Verdrahtung; Textspezifikation hat Vorrang).
 
-## XKC-Y25-PNP: separater Netzgerätetest
-Sensorkandidat auf Nutzerwunsch; keine verbindliche Auswahl für alle Tanks oder Freigabe zur PMC-Anbindung. Anschluss siehe drittes Feld in `system-overview.svg`. Braun: VCC; Blau: GND; Gelb: PNP-Ausgang; Schwarz: MODE. Schwarz offen: Schliesser (Flüssigkeit erkannt = aktiv); Schwarz an Blau: Öffner. Keine bestätigte Stecker-Pinzahl. Varianten 5–12 V und 24 V unterscheiden; Typenschild vor Anschluss prüfen.
+## XKC-Y25-PNP: 24-V-Version und PMC-Anschluss
+Der Nutzer hat am 10.12.2026 die 24-V-PNP-Version mit den Aderfarben Braun, Blau, Gelb und Schwarz bestätigt. Die frühere bedingte 5-V-Testplanung ist ersetzt. Der Sensor bleibt ein Kandidat für die Tankfüllstandsmessung; die Auswahl für alle Tanks ist noch nicht festgelegt.
 
-Gewählter Testaufbau für eine 5-V-fähige Variante: 5,0 V, Stromlimit 30 mA, 10 kΩ / 0,25 W von Gelb nach Blau, DC-Voltmeter parallel. Im NO-Modus trocken ungefähr 0 V, bei Flüssigkeit nahe Versorgungsspannung erwarten. Bei Strombegrenzung abschalten und Verdrahtung / Variante prüfen. Nur spannungslos umverdrahten, offene schwarze Ader isolieren. Sensor aussen am nichtmetallischen Behälter testen, auch mit realem demineralisiertem Wasser. Widerstand und Stromlimit sind Testvorschläge. Versorgung und Eingangsschwellen für PMC bleiben offen; keine allgemeine 24-V-Freigabe.
+Das dritte Feld in `system-overview.svg` zeigt beispielhaft Tank 1 an DI0: Braun an +24 V des Netzteils, Blau an dessen 0 V, Gelb an PMC DIGITAL INPUTS 00 (J3 Pin 1). PMC-Versorgung am gleichen Netzteil: PWR SUPPLY J4 Pin 1 = 24V IN, J4 Pin 3 = GND. J3 Pin 9 ist ebenfalls GND. Schwarz offen und isoliert ergibt Schliesser / NO; Schwarz an Blau ergibt Öffner / NC. Für NO bedeutet Flüssigkeit erkannt einen aktiven PNP-Ausgang und DI0 HIGH. Kein externer Pull-up vorgesehen. Vor Verdrahtung Boardrevision und Klemmenbeschriftung am vorhandenen Gerät abgleichen. Sensor-Steckerpinnummern sind ohne bestätigte Steckeransicht nicht vergeben.
 
-Quelle: [XKC Herstellerhandbuch](https://www.sz-xkc.com/upload/1685158412.pdf), S. 4 und 13, geprüft am 10.12.2026.
+Separater Netzgerätetest ohne PMC: 24,0 V, zunächst 30 mA Stromlimit, 10 kΩ / 0,25 W von Gelb nach Blau, DC-Voltmeter parallel. Im NO-Modus trocken ungefähr 0 V, bei Erkennung nahe 24 V erwarten. Der Widerstand zieht ca. 2,4 mA und setzt ca. 0,058 W um. Widerstand und Stromlimit sind gewählte Testwerte. Bei Strombegrenzung abschalten und Verdrahtung / Sensor prüfen. Nur spannungslos umverdrahten; Gelb nicht direkt an 0 V anschliessen. Sensor aussen am nichtmetallischen Behälter mit dem tatsächlichen demineralisierten Wasser testen. Der separate Testwiderstand ist im PMC-Anschlussbild nicht erforderlich.
+
+Die Anschlusszuordnung folgt dem Arduino-Datenblatt für AKX00032; das vorhandene Board wurde nicht physisch geprüft. Keine Firmware oder Hardwarebindung implementiert. Sensorfunktion und Fehlerverhalten müssen vor Inbetriebnahme validiert werden.
+
+Quellen, geprüft am 10.12.2026:
+- [Arduino AKX00032 Datenblatt](https://docs.arduino.cc/resources/datasheets/AKX00032-datasheet.pdf), Abschnitte 3.3, 5.1 und 5.6.
+- [Arduino PMC Bedienungsanleitung](https://docs.arduino.cc/tutorials/portenta-machine-control/user-manual/), Digital Inputs.
+- [XKC Herstellerhandbuch](https://www.sz-xkc.com/upload/1685158412.pdf), PNP-Anschluss S. 13.
