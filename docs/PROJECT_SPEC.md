@@ -97,3 +97,10 @@ Lokales Webinterface über Ethernet. Vorgeschlagene Inhalte: Betriebszustand, Ve
 - Arduino PMC Pinout: https://docs.arduino.cc/resources/pinouts/AKX00032-full-pinout.pdf
 - Finder Serie 80: https://cdn.findernet.com/app/uploads/S80DE.pdf
 - Systemgrafik: system-overview.svg (aus dem Chat exportiert; schematisch, keine verbindliche Verdrahtung; Textspezifikation hat Vorrang).
+
+## XKC-Y25-PNP: separater Netzgerätetest
+Sensorkandidat auf Nutzerwunsch; keine verbindliche Auswahl für alle Tanks oder Freigabe zur PMC-Anbindung. Anschluss siehe drittes Feld in `system-overview.svg`. Braun: VCC; Blau: GND; Gelb: PNP-Ausgang; Schwarz: MODE. Schwarz offen: Schliesser (Flüssigkeit erkannt = aktiv); Schwarz an Blau: Öffner. Keine bestätigte Stecker-Pinzahl. Varianten 5–12 V und 24 V unterscheiden; Typenschild vor Anschluss prüfen.
+
+Gewählter Testaufbau für eine 5-V-fähige Variante: 5,0 V, Stromlimit 30 mA, 10 kΩ / 0,25 W von Gelb nach Blau, DC-Voltmeter parallel. Im NO-Modus trocken ungefähr 0 V, bei Flüssigkeit nahe Versorgungsspannung erwarten. Bei Strombegrenzung abschalten und Verdrahtung / Variante prüfen. Nur spannungslos umverdrahten, offene schwarze Ader isolieren. Sensor aussen am nichtmetallischen Behälter testen, auch mit realem demineralisiertem Wasser. Widerstand und Stromlimit sind Testvorschläge. Versorgung und Eingangsschwellen für PMC bleiben offen; keine allgemeine 24-V-Freigabe.
+
+Quelle: [XKC Herstellerhandbuch](https://www.sz-xkc.com/upload/1685158412.pdf), S. 4 und 13, geprüft am 10.12.2026.
