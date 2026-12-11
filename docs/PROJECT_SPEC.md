@@ -18,7 +18,7 @@ Reihenfolge (AG = Aussengewinde, IG = Innengewinde; Schlauchdurchmesser sind Aus
 8. Spiegelbildlicher Filterausgang: ARKA-Adapter G3/4 AG, Reduziermuffe G3/4 IG auf G1/8 IG, Festo QSM-G1/8-4.
 9. V0A Hauptventil und V0B Sicherheitsventil in Serie, beide nach dem Filter, beide NC. Ventilanschlüsse noch festzulegen.
 10. F1 Digmesa NANO Brass FHC AVS Römer mit 4-mm-Steckanschlüssen.
-11. Hauptwasserleitung 4 mm bis zum Steuerschrank (elektrische Strecke ca. 20 m; hydraulische Länge nicht abschliessend bestimmt).
+11. Verbindungsstrecke Dusche–Tanks über den Steuerschrank: 15m. Über diese Strecke verlaufen gemeinsam der PA-Schlauch mit 4mm Aussendurchmesser und die Datenleitung LAPP 0034606/1 UNITRONIC® LiYCY 6 x 0,5 mm² (Nutzerfestlegung vom 11.12.2026).
 12. F2 baugleich zu F1, dann 8-fach-Verteiler (Bauform/Fittings offen).
 13. V1–V6 für Tanks 1–6, V7 für Handsprüher, V8 für Room Fogger. Alle acht Verbraucherventile im Steuerschrank, keine zusätzlichen lokalen Magnetventile am Sprüher oder Fogger.
 
@@ -48,8 +48,8 @@ Nicht vorgesehen: zusätzlicher Druckminderer, Drucksensor, mechanischer Durchfl
 
 PMC-Ausgangsströme, programmierbare I/O, Gesamtlast und Zählereingänge anhand Schaltplan und Herstellerbibliothek prüfen. Keine ungeprüften Pin-Nummern in Produktionscode übernehmen.
 
-### Kabel Dusche – Steuerschrank
-Mindestens 5 Adern: permanent +24 V Sensor F1, gemeinsames GND, F1 SIG, geschaltete +24 V V0A, geschaltete +24 V V0B vom K1-Kontakt. Unabhängige Ventilansteuerung für Einzelprüfung erforderlich; gemeinsame Ventilader ungeeignet. Empfehlung 7 x 0,5 mm² geschirmt mit zwei Reserven, oder getrenntes geschirmtes Sensorkabel (Signal und GND verdrillt) und Ventilkabel. EMV, Spannungsabfall, Absicherung und Verlegung prüfen. 20 m Impulsübertragung im realen Schaltbetrieb testen. Keine pauschale Herstellergarantie angenommen.
+### Verbindungsleitung Dusche – Tanks / Steuerschrank
+Mindestens 5 Adern: permanent +24 V Sensor F1, gemeinsames GND, F1 SIG, geschaltete +24 V V0A, geschaltete +24 V V0B vom K1-Kontakt. Unabhängige Ventilansteuerung für Einzelprüfung erforderlich; gemeinsame Ventilader ungeeignet. Festgelegt: 15m LAPP 0034606/1 Datenleitung UNITRONIC® LiYCY 6 x 0,5 mm², gemeinsam mit dem 4mm-PA-Schlauch auf der Strecke Dusche–Tanks. Fünf Funktionsadern wie oben, eine Reserveader. Die frühere Empfehlung mit sieben Adern ist damit ersetzt. Konkrete Aderzuordnung und Schirmanbindung noch festlegen. EMV, Spannungsabfall, Absicherung und Verlegung prüfen. Impulsübertragung über die tatsächliche Strecke von 15m im realen Schaltbetrieb testen. Keine pauschale Herstellergarantie angenommen.
 
 ## Funktionale Anforderungen
 ### Grundzustand
